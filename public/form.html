@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07142e">
+  <title>அணி பதிவுப் படிவம் - குருவிநத்தம் குருவி பாய்ஸ்</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="form-page-body">
+  <!-- Top Bar (Hidden when printing) -->
+  <header class="form-topbar no-print">
+    <div class="form-topbar-inner">
+      <div class="form-topbar-title">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>அணி பதிவுப் படிவம்</span>
+      </div>
+      <a href="/" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>முகப்பு</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div id="loadingState" class="form-loading no-print">
+    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: #163d8a; margin-bottom: 10px;"></i>
+    <p style="margin: 0; font-weight: 700; color: #0d214d;">உங்கள் பதிவுப் படிவம் தயாராகிறது...</p>
+  </div>
+
+  <!-- Error / Not Found State -->
+  <div id="errorState" class="form-not-found no-print" hidden>
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <h2 style="margin: 0 0 8px; color: #0d214d;">பதிவு விவரம் கிடைக்கவில்லை</h2>
+    <p style="margin: 0 0 18px; color: #475569;">தயவுசெய்து முகப்புப் பக்கத்திற்குச் சென்று மீண்டும் பதிவு செய்யவும்.</p>
+    <a href="/" class="btn btn-primary" style="max-width: 280px; margin: 0 auto;">
+      <i class="fa-solid fa-house"></i>
+      <span>முகப்புப் பக்கம்</span>
+    </a>
+  </div>
+
+  <!-- Ready Content -->
+  <div id="formContent" hidden>
+    <!-- Success & Action Buttons (Hidden when printing) -->
+    <section class="form-actions-container no-print">
+      <div class="success-alert" role="status">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+          <strong>உங்கள் அணி வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!</strong>
+          <span>பதிவு எண்: <strong id="regCodeBanner" style="display:inline;">KKB-000</strong>. கீழே உள்ள படிவத்தை PDF ஆகப் பதிவிறக்கவோ அல்லது அச்சிடவோ (Print) செய்யலாம்.</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="downloadPdfBtn" class="btn btn-pdf">
+          <i class="fa-solid fa-file-arrow-down" id="pdfBtnIcon"></i>
+          <span id="pdfBtnText">PDF பதிவிறக்கம்</span>
+        </button>
+
+        <button type="button" id="printFormBtn" class="btn btn-print">
+          <i class="fa-solid fa-print"></i>
+          <span>அச்சிடு</span>
+        </button>
+      </div>
+
+      <p style="margin: 10px 2px 0; font-size: 0.82rem; color: #475569; text-align: center;">
+        <i class="fa-solid fa-circle-info" style="color: #163d8a;"></i>
+        கைபேசியில் படிவத்தை முழுமையாகப் பார்க்க இடது-வலது நகர்த்தலாம். அச்சிடும்போது ஒரே A4 பக்கத்தில் நேர்த்தியாக வரும்.
+      </p>
+    </section>
+
+    <!-- Single-Page A4 Printable Sheet -->
+    <div class="sheet-scroll-wrap">
+      <article id="printableSheet" class="a4-sheet">
+        <div>
+          <!-- Form Header -->
+          <div class="sheet-header">
+            <div class="sheet-title-row">
+              <h1 class="sheet-main-title">குருவிநத்தம் குருவி பாய்ஸ் - மாபெரும் கிரிக்கெட் போட்டி (அணி பதிவுப் படிவம்)</h1>
+              <span class="sheet-reg-badge">பதிவு எண்: <span id="sheetRegCode">KKB-000</span></span>
+            </div>
+            <p class="sheet-meta-line">
+              <strong>இடம் (Venue):</strong> குருவி பாய்ஸ் கிரிக்கெட் மைதானம், குருவிநத்தம்
+            </p>
+            <p class="sheet-meta-line">
+              <strong>நாட்கள் (Dates):</strong> 14/01/2027, 16/01/2027, 17/01/2027 &nbsp;|&nbsp;
+              <strong>நுழைவுக்கட்டணம் (Entry Fee):</strong> ₹1,001
+            </p>
+            <div class="sheet-rules-note">
+              8 ஓவர் போட்டி &nbsp;|&nbsp; Weight Tennis பந்து &nbsp;|&nbsp; ஜாதி, மத அடையாள உடைகளுக்கு அனுமதி இல்லை &nbsp;|&nbsp; நடுவரின் தீர்ப்பே இறுதியானது.
+            </div>
+          </div>
+
+          <!-- Team & Captain Details (Auto-filled + Handwritten Blanks) -->
+          <h2 class="sheet-section-heading">அணி மற்றும் கேப்டன் விவரங்கள் (Team &amp; Captain Details)</h2>
+          <table class="sheet-details-grid">
+            <tbody>
+              <tr>
+                <td class="detail-label">அணியின் பெயர் (Team Name)</td>
+                <td class="detail-value" id="sheetTeamName"></td>
+                <td class="detail-label">கேப்டன் பெயர் (Captain Name)</td>
+                <td class="detail-value" id="sheetCaptainName"></td>
+              </tr>
+              <tr>
+                <td class="detail-label">கேப்டன் மொபைல் எண் (Contact No.)</td>
+                <td class="detail-value" id="sheetCaptainPhone"></td>
+                <td class="detail-label">ஊர் / கிளப் (Area / Club)</td>
+                <td class="detail-blank">_______________________</td>
+              </tr>
+              <tr>
+                <td class="detail-label">ஜெர்சி நிறம் (Jersey Color)</td>
+                <td class="detail-blank">_______________________</td>
+                <td class="detail-label">துணை கேப்டன் பெயர் &amp; எண் (Vice-Captain)</td>
+                <td class="detail-blank">_______________________</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 15 Players Table (Strictly NO Photo Column) -->
+          <h2 class="sheet-section-heading">வீரர்கள் விவரம் (Player Details - 15 வீரர்கள்)</h2>
+          <table class="players-table">
+            <colgroup>
+              <col class="col-sno">
+              <col class="col-name">
+              <col class="col-age">
+              <col class="col-phone">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>வ.எண்<br>(S.No)</th>
+                <th>வீரரின் பெயர்<br>(Player Name)</th>
+                <th>வயது<br>(Age)</th>
+                <th>தொலைபேசி எண்<br>(Contact No.)</th>
+              </tr>
+            </thead>
+            <tbody id="playersTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Declaration & Signature -->
+        <div class="sheet-footer-declaration">
+          <p class="declaration-title">உறுதிமொழி (Declaration):</p>
+          <p class="declaration-text">
+            "மேலே கொடுக்கப்பட்டுள்ள விவரங்கள் அனைத்தும் உண்மையானவை என உறுதி அளிக்கிறோம். போட்டி கமிட்டியின் அனைத்து விதிமுறைகளுக்கும் கட்டுப்பட்டு விளையாடுவோம்."
+          </p>
+          <div class="signature-row">
+            <div class="sig-block sig-left">தேதி (Date)</div>
+            <div class="sig-block sig-right">கேப்டன் கையொப்பம் (Captain Sign)</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/js/form.js"></script>
+</body>
+</html>

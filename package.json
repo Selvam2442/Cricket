@@ -1,0 +1,15 @@
+{
+  "name": "kuruvinatham-cricket-registration",
+  "version": "1.0.0",
+  "description": "Kuruvinatham Kuruvi Boys Cricket Tournament Registration Web App",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

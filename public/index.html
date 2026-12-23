@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07142e">
+  <title>குருவிநத்தம் குருவி பாய்ஸ் - மாபெரும் கிரிக்கெட் போட்டி</title>
+  <meta name="description" content="குருவிநத்தம் குருவி பாய்ஸ் நடத்தும் மாபெரும் கிரிக்கெட் போட்டி - விரைவு அணிப் பதிவு.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Top Action Bar / Hero Section -->
+  <header class="hero">
+    <div class="container hero-header-inner">
+      <div class="hero-badge">
+        <i class="fa-solid fa-trophy"></i>
+        <span>அணிப் பதிவு தொடங்கியுள்ளது</span>
+      </div>
+      <h1 class="hero-title">
+        குருவிநத்தம் குருவி பாய்ஸ்
+        <span>மாபெரும் கிரிக்கெட் போட்டி</span>
+      </h1>
+
+      <button type="button" id="heroRegisterBtn" class="btn btn-gold btn-cta-hero">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>இப்போது பதிவு செய்க</span>
+        <i class="fa-solid fa-arrow-down"></i>
+      </button>
+
+      <div class="banner-wrap">
+        <img
+          src="/images/banner.jpg"
+          alt="குருவிநத்தம் குருவி பாய்ஸ் நடத்தும் மாபெரும் கிரிக்கெட் போட்டி அறிவிப்பு பேனர்"
+          class="banner-img"
+        >
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quick Registration Section (3 Required Fields Only) -->
+    <section id="register-section" class="card card-register" aria-labelledby="register-heading">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <i class="fa-solid fa-users"></i>
+        </span>
+        <h2 id="register-heading" class="section-title">விரைவு அணிப் பதிவு</h2>
+      </div>
+      <p class="section-subtitle">
+        கீழே உள்ள 3 விவரங்களை மட்டும் பூர்த்தி செய்து, அச்சிடக்கூடிய பதிவுப் படிவத்தை உடனே பெறுங்கள்.
+      </p>
+
+      <form id="registrationForm" class="reg-form" novalidate>
+        <div class="form-group">
+          <label for="teamName" class="form-label">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>அணியின் பெயர்</span>
+            <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="teamName"
+            name="teamName"
+            class="form-input"
+            placeholder="உங்கள் அணியின் பெயரை உள்ளிடவும்"
+            maxlength="120"
+            autocomplete="organization"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="captainName" class="form-label">
+            <i class="fa-solid fa-user"></i>
+            <span>கேப்டன் பெயர்</span>
+            <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="captainName"
+            name="captainName"
+            class="form-input"
+            placeholder="கேப்டனின் பெயரை உள்ளிடவும்"
+            maxlength="100"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="captainPhone" class="form-label">
+            <i class="fa-solid fa-phone"></i>
+            <span>கேப்டன் மொபைல் எண்</span>
+            <span class="required-star">*</span>
+          </label>
+          <div id="phoneWrap" class="phone-input-wrap">
+            <span class="phone-prefix">+91</span>
+            <input
+              type="tel"
+              id="captainPhone"
+              name="captainPhone"
+              class="form-input"
+              placeholder="10 இலக்க மொபைல் எண்"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              autocomplete="tel-national"
+              required
+            >
+          </div>
+          <span class="form-hint">எடுத்துக்காட்டு: 9876543210</span>
+        </div>
+
+        <div id="formError" class="form-error" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="formErrorText"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary">
+          <i class="fa-solid fa-file-signature" id="submitIcon"></i>
+          <span id="submitText">பதிவு செய்து படிவத்தைப் பெறுக</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Entry Fee & Dates -->
+    <section class="card" aria-labelledby="info-heading">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <i class="fa-solid fa-calendar-days"></i>
+        </span>
+        <h2 id="info-heading" class="section-title">போட்டி முக்கிய விவரங்கள்</h2>
+      </div>
+
+      <div class="quick-stats-grid">
+        <div class="stat-box stat-box-fee">
+          <div class="stat-box-icon" aria-hidden="true">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </div>
+          <div>
+            <div class="stat-label">நுழைவுக்கட்டணம்</div>
+            <div class="stat-value-fee">₹1,001</div>
+          </div>
+        </div>
+
+        <div class="stat-box stat-box-dates">
+          <div class="stat-box-icon" aria-hidden="true">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div>
+            <div class="stat-label">போட்டி நடைபெறும் நாட்கள்</div>
+            <div class="dates-chips">
+              <span class="date-chip">14/01/2027</span>
+              <span class="date-chip">16/01/2027</span>
+              <span class="date-chip">17/01/2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section class="card" aria-labelledby="prizes-heading">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <i class="fa-solid fa-trophy"></i>
+        </span>
+        <h2 id="prizes-heading" class="section-title">பரிசு விவரங்கள்</h2>
+      </div>
+
+      <div class="prizes-grid">
+        <div class="prize-card prize-1">
+          <div class="prize-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="prize-rank">முதல் பரிசு</div>
+          <div class="prize-amount">₹13,001</div>
+          <div class="prize-extra">+ வெற்றிக் கோப்பை</div>
+        </div>
+
+        <div class="prize-card prize-2">
+          <div class="prize-icon"><i class="fa-solid fa-medal"></i></div>
+          <div class="prize-rank">இரண்டாம் பரிசு</div>
+          <div class="prize-amount">₹10,001</div>
+          <div class="prize-extra">+ வெற்றிக் கோப்பை</div>
+        </div>
+
+        <div class="prize-card prize-3">
+          <div class="prize-icon"><i class="fa-solid fa-award"></i></div>
+          <div class="prize-rank">மூன்றாம் பரிசு</div>
+          <div class="prize-amount">₹7,001</div>
+          <div class="prize-extra">+ வெற்றிக் கோப்பை</div>
+        </div>
+
+        <div class="prize-card prize-4">
+          <div class="prize-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="prize-rank">நான்காம் பரிசு</div>
+          <div class="prize-amount">₹4,001</div>
+          <div class="prize-extra">+ வெற்றிக் கோப்பை</div>
+        </div>
+      </div>
+
+      <div class="motm-banner">
+        <i class="fa-solid fa-crown"></i>
+        <span>ஒவ்வொரு போட்டிக்கும் சிறந்த வீரர் விருது (Man of the Match)</span>
+      </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section class="card" aria-labelledby="rules-heading">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <i class="fa-solid fa-list-check"></i>
+        </span>
+        <h2 id="rules-heading" class="section-title">போட்டி விதிமுறைகள்</h2>
+      </div>
+
+      <ul class="rules-list">
+        <li>
+          <i class="fa-solid fa-circle-check"></i>
+          <span>8 ஓவர் கொண்ட போட்டியாகும்.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Weight tennis பந்து பயன்படுத்தப்படும்.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-circle-check"></i>
+          <span>விளையாட்டை மாற்றி அமைக்கும் உரிமை கமிட்டிக்கு மட்டுமே உண்டு.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-circle-check"></i>
+          <span>ஜாதி, மத அடையாளம் கொண்ட உடைகளுக்கு அனுமதி இல்லை.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-circle-check"></i>
+          <span>நடுவரின் தீர்ப்பே இறுதியானது.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Venue & Contact Section -->
+    <section class="card" aria-labelledby="venue-heading">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <i class="fa-solid fa-location-dot"></i>
+        </span>
+        <h2 id="venue-heading" class="section-title">இடம் &amp; தொடர்புக்கு</h2>
+      </div>
+
+      <div class="venue-box">
+        <p class="venue-text">
+          <i class="fa-solid fa-map-pin"></i>
+          <span>குருவி பாய்ஸ் கிரிக்கெட் மைதானம், குருவிநத்தம்</span>
+        </p>
+        <a
+          href="https://maps.app.goo.gl/Pt35UtGmc6prAknR6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-map"
+        >
+          <i class="fa-solid fa-diamond-turn-right"></i>
+          <span>வழித்தடம் பார்க்க (Google Maps)</span>
+        </a>
+      </div>
+
+      <h3 class="contact-heading">
+        <i class="fa-solid fa-headset"></i>
+        <span>தொடர்புக்கு</span>
+      </h3>
+
+      <div class="contacts-list">
+        <div class="contact-item">
+          <div class="contact-info">
+            <span class="contact-name">மைக்கேல் ராஜ்</span>
+            <span class="contact-number">63699 18501</span>
+          </div>
+          <a href="tel:+916369918501" class="btn-call">
+            <i class="fa-solid fa-phone"></i>
+            <span>அழைக்க</span>
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-info">
+            <span class="contact-name">ராஜேந்திரன்</span>
+            <span class="contact-number">93601 59040</span>
+          </div>
+          <a href="tel:+919360159040" class="btn-call">
+            <i class="fa-solid fa-phone"></i>
+            <span>அழைக்க</span>
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-info">
+            <span class="contact-name">டெரன்ஸ்</span>
+            <span class="contact-number">7092192348</span>
+          </div>
+          <a href="tel:+917092192348" class="btn-call">
+            <i class="fa-solid fa-phone"></i>
+            <span>அழைக்க</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>குருவிநத்தம் குருவி பாய்ஸ்</strong> - மாபெரும் கிரிக்கெட் போட்டி</p>
+    <p>14/01/2027 | 16/01/2027 | 17/01/2027</p>
+  </footer>
+
+  <script src="/js/home.js"></script>
+</body>
+</html>
