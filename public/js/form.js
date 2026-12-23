@@ -116,10 +116,12 @@
     pdfBtnIcon.className = 'fa-solid fa-spinner fa-spin';
     pdfBtnText.textContent = 'PDF தயாராகிறது...';
 
-    // Temporarily reset scroll wrapper padding & shadow for crisp capture
+    // Temporarily reset scroll wrapper padding & shadow for crisp single-page capture
     const prevShadow = printableSheet.style.boxShadow;
     const prevBorder = printableSheet.style.border;
     const prevMargin = printableSheet.style.margin;
+    const prevMinHeight = printableSheet.style.minHeight;
+    const prevWidth = printableSheet.style.width;
 
     try {
       if (document.fonts && document.fonts.ready) {
@@ -129,13 +131,15 @@
       printableSheet.style.boxShadow = 'none';
       printableSheet.style.border = '1.5px solid #000000';
       printableSheet.style.margin = '0';
+      printableSheet.style.width = '196mm';
+      printableSheet.style.minHeight = '0';
 
       const filename = makeSafeFilename(
         currentTeam ? currentTeam.regCode + '_' + currentTeam.teamName : 'registration'
       );
 
       const options = {
-        margin: [6, 6, 6, 6],
+        margin: [5, 5, 5, 5],
         filename: filename,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
@@ -144,23 +148,48 @@
           letterRendering: false,
           backgroundColor: '#ffffff',
           scrollX: 0,
-          scrollY: 0
+          scrollY: 0,
+          windowWidth: printableSheet.scrollWidth + 40
         },
         jsPDF: {
           unit: 'mm',
           format: 'a4',
           orientation: 'portrait'
-        },
-        pagebreak: { mode: ['avoid-all'] }
+        }
       };
 
-      await window.html2pdf().set(options).from(printableSheet).save();
+      const worker = window.html2pdf().set(options).from(printableSheet);
+      const pdf = await worker.toPdf().get('pdf');
+      const canvas = await worker.get('canvas');
+
+      // Scale captured form to fit strictly on ONE single A4 page with safe margins
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const pad = 5;
+      const maxW = pageW - pad * 2;
+      const maxH = pageH - pad * 2;
+      const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+      const drawW = canvas.width * ratio;
+      const drawH = canvas.height * ratio;
+      const offsetX = (pageW - drawW) / 2;
+      const offsetY = pad;
+
+      while (pdf.getNumberOfPages() > 1) {
+        pdf.deletePage(pdf.getNumberOfPages());
+      }
+      pdf.setPage(1);
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, 0, pageW, pageH, 'F');
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', offsetX, offsetY, drawW, drawH);
+      pdf.save(filename);
     } catch (_) {
       window.print();
     } finally {
       printableSheet.style.boxShadow = prevShadow;
       printableSheet.style.border = prevBorder;
       printableSheet.style.margin = prevMargin;
+      printableSheet.style.minHeight = prevMinHeight;
+      printableSheet.style.width = prevWidth;
       downloadPdfBtn.disabled = false;
       pdfBtnIcon.className = 'fa-solid fa-file-arrow-down';
       pdfBtnText.textContent = 'PDF பதிவிறக்கம்';
